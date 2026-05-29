@@ -1,0 +1,62 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-jenkins"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Jenkins builds subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-jenkins"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "jenkins.build/list",
+  "jenkins.build/get",
+  "jenkins.build/schema",
+  "jenkins.build/create",
+  "jenkins.build/update",
+  "jenkins.build/status",
+  "health/check",
+]
+subject_kinds = ["jenkins.build"]
+
+[[env]]
+key = "JENKINS_BASE_URL"
+description = "Jenkins base URL."
+required = true
+
+[[env]]
+key = "JENKINS_USER"
+description = "Optional Jenkins username for basic auth."
+required = false
+
+[[env]]
+key = "JENKINS_TOKEN"
+description = "Optional Jenkins API token or password for basic auth."
+required = false
+sensitive = true
+
+[[env]]
+key = "JENKINS_JOB"
+description = "Optional Jenkins job path to list and trigger, using slash separators for folders."
+required = false
+
+[[env]]
+key = "JENKINS_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "JENKINS_CRUMB"
+description = "Optional CSRF crumb header value in Header-Name:crumb format."
+required = false
+sensitive = true
